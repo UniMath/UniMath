@@ -49,7 +49,7 @@ Section PiPreservation.
     (Unit : comp_cat_unit C)
     (UnitU : comp_cat_universe_closed_unit C Unit)
     (Pi : comp_cat_pi C)
-    (PiU : comp_cat_universe_closed_pi C Pi).
+    (PiU : comp_cat_universe_closed_pi_coherent C Pi).
 
   Definition cwf_pi_form_from_comp_cat_with_u
     : pi_form (cwf_from_comp_cat_with_u Sigma SigmaU Unit UnitU).

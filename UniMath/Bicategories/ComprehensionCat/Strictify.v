@@ -362,6 +362,9 @@ Section ClosedSigma.
     - exact dfl_comp_cat_univ_to_comp_cat_universe_closed_sigma_iso.
     - exact dfl_comp_cat_univ_to_comp_cat_universe_closed_sigma_law.
   Defined.
+
+  (** TODO: One still needs to construct CompCatUniverse.comp_cat_universe_closed_sigma_coherent *)
+
 End ClosedSigma.
 
 Definition dfl_comp_cat_univ_to_comp_cat_universe_closed_sigma
@@ -426,6 +429,9 @@ Section ClosedPi.
     - exact dfl_comp_cat_univ_to_comp_cat_universe_closed_pi_iso.
     - exact dfl_comp_cat_univ_to_comp_cat_universe_closed_pi_law.
   Defined.
+
+  (** TODO: one still needs to construct CompCatUniverse.comp_cat_universe_closed_pi_coherent *)
+  
 End ClosedPi.
 
 (** * 3. Strictification *)

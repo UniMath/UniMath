@@ -1408,14 +1408,25 @@ Section Universe_Sigma_Closure.
              = comp_cat_comp_mor (comp_cat_el_map (! Σlaw Γ Δ s A B))
            · comp_cat_univ_lift C s (ΣU Δ A B).
 
+  (** We seperate the coherence condition because this coherence is not used in the construction of a cwf 
+      from a a comprehension category with a universe. The coherence is used when one wants to show that the 
+      resulting cwf has Σ-types. *)
   Definition comp_cat_universe_closed_sigma : UU :=
     ∑ (ΣU : univ_sigma_form),
       ∑ (eliso : univ_sigma_el_iso ΣU),
-      ∑ (law : univ_sigma_subst_law ΣU),
-      (univ_sigma_coherent ΣU eliso law).
+      (univ_sigma_subst_law ΣU).
 
   Coercion comp_cat_with_sigma_to_comp_cat (SigmaU : comp_cat_universe_closed_sigma)
     : univ_sigma_form := pr1 SigmaU.
+
+  Definition comp_cat_universe_closed_sigma_coherent : UU :=
+    ∑ (SigmaU : comp_cat_universe_closed_sigma),
+      univ_sigma_coherent (pr1 SigmaU) (pr12 SigmaU) (pr22 SigmaU).
+
+  Coercion comp_cat_universe_closed_sigma_coherent_to_closed_sigma
+           (SigmaU : comp_cat_universe_closed_sigma_coherent)
+    : comp_cat_universe_closed_sigma
+    := pr1 SigmaU.
 
   (** accessors for sigma codes  *)
 
@@ -1446,9 +1457,9 @@ Section Universe_Sigma_Closure.
     let BsA := B [[ comp_cat_comp_mor (⌈el_iso⌉⁻¹) · sA ]]tm ↑ e' in
     let ΣU := (@comp_cat_sigma_code SigmaU) in
     (ΣU Δ A B) [[ s ]]tm ↑ e = (ΣU Γ As BsA)
-    := (pr122 SigmaU) _ _ s A B.
+    := (pr22 SigmaU) _ _ s A B.
 
-  Definition comp_cat_univ_sigma_coherent (SigmaU : comp_cat_universe_closed_sigma)
+  Definition comp_cat_univ_sigma_coherent (SigmaU : comp_cat_universe_closed_sigma_coherent)
     {Γ Δ : C} (s : Γ --> Δ)
     (A : comp_cat_tm (comp_cat_U Δ))
     (B : comp_cat_tm (comp_cat_U (Δ & comp_cat_el A))) :
@@ -1467,7 +1478,7 @@ Section Universe_Sigma_Closure.
          · comp_cat_comp_mor (⌈Σeli Δ A B⌉⁻¹)
              = comp_cat_comp_mor (comp_cat_el_map (! Σlaw s A B))
            · comp_cat_univ_lift C s (ΣU Δ A B)
-    := (pr222 SigmaU) _ _ s A B.
+    := (pr2 SigmaU) _ _ s A B.
 
 End Universe_Sigma_Closure.
 
@@ -1540,6 +1551,14 @@ Section Universe_Sigma_Closure_Lemmas.
     apply p.
   Qed.
 
+End Universe_Sigma_Closure_Lemmas.
+
+Section Universe_Sigma_Closure_Coherent_Lemmas.
+
+  Context (C : comp_cat_with_universe)
+    (Sigma : comp_cat_sigma C)
+    (SigmaU : comp_cat_universe_closed_sigma_coherent C Sigma).
+
   Definition comp_cat_univ_sigma_coherent'
     {Γ Δ : C} {s : C ⟦ Γ, Δ ⟧} (A : comp_cat_tm (comp_cat_U Δ))
     (B : comp_cat_tm (comp_cat_U (Δ & comp_cat_el A)))
@@ -1599,7 +1618,7 @@ Section Universe_Sigma_Closure_Lemmas.
     apply id_left.
   Qed.
 
-End Universe_Sigma_Closure_Lemmas.
+End Universe_Sigma_Closure_Coherent_Lemmas.
 
 
 (**  * 6. Universe Being Closed under Unit Types  *)
@@ -1867,11 +1886,19 @@ Section Universe_Pi_Closure.
   Definition comp_cat_universe_closed_pi : UU :=
     ∑ (ΠU : univ_pi_form),
       ∑ (eliso : univ_pi_el_iso ΠU),
-      ∑ (law : univ_pi_subst_law ΠU ),
-            univ_pi_coherent ΠU eliso law.
+      univ_pi_subst_law ΠU.
 
   Coercion comp_cat_with_pi_to_comp_cat (PiU : comp_cat_universe_closed_pi)
     : univ_pi_form := pr1 PiU.
+
+  Definition comp_cat_universe_closed_pi_coherent : UU :=
+    ∑ (PiU : comp_cat_universe_closed_pi),
+      univ_pi_coherent (pr1 PiU) (pr12 PiU) (pr22 PiU).
+
+  Coercion comp_cat_universe_closed_pi_coherent_to_closed_pi
+           (PiU : comp_cat_universe_closed_pi_coherent)
+    : comp_cat_universe_closed_pi
+    := pr1 PiU.
 
   (** accessors for pi codes  *)
 
@@ -1901,9 +1928,9 @@ Section Universe_Pi_Closure.
     let BsA := B [[ comp_cat_comp_mor (⌈el_iso⌉⁻¹) · sA ]]tm ↑ e' in
     let ΣU := (@comp_cat_pi_code PiU) in
     (ΣU Δ A B) [[ s ]]tm ↑ e = (ΣU Γ As BsA)
-    := (pr122 PiU) _ _ s A B.
+    := (pr22 PiU) _ _ s A B.
 
-  Definition comp_cat_univ_pi_coherent (PiU : comp_cat_universe_closed_pi)
+  Definition comp_cat_univ_pi_coherent (PiU : comp_cat_universe_closed_pi_coherent)
     {Γ Δ : C} (s : Γ --> Δ)
     (A : comp_cat_tm (comp_cat_U Δ))
     (B : comp_cat_tm (comp_cat_U (Δ & comp_cat_el A)))
@@ -1921,7 +1948,7 @@ Section Universe_Pi_Closure.
       ↑ comp_cat_el_map (Πlaw s A B)
   = comp_cat_pi_lam (t [[ lift ]]tm ↑ ⌈comp_cat_el_iso lift B⌉)
       ↑ ⌈Πeli Γ As BsA⌉⁻¹
-    := (pr222 PiU) _ _ s A B t.
+    := (pr2 PiU) _ _ s A B t.
 
 End Universe_Pi_Closure.
 

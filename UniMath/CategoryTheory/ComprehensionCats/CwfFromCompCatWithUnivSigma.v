@@ -475,7 +475,7 @@ Section SigmaPreservation.
 
   Context (C : comp_cat_with_universe)
     (Sigma : comp_cat_sigma C)
-    (SigmaU : comp_cat_universe_closed_sigma C Sigma)
+    (SigmaU : comp_cat_universe_closed_sigma_coherent C Sigma)
     (Unit : comp_cat_unit C)
     (UnitU : comp_cat_universe_closed_unit C Unit).
 
