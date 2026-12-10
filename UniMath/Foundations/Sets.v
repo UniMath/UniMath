@@ -125,7 +125,7 @@ Declare Scope set.
 Delimit Scope set with set.
 
 Notation "'∑' x .. y , P" := (total2_hSet (λ x,.. (total2_hSet (λ y, P))..))
-  (at level 200, x binder, y binder, right associativity) : set.
+  (at level 10, x binder, y binder, P at level 200) : set.
   (* type this in emacs in agda-input method with \sum *)
 
 Lemma isaset_forall_hSet (X : UU) (Y : X -> hSet) : isaset (∏ x, Y x).
@@ -137,7 +137,7 @@ Definition forall_hSet {X : UU} (Y : X -> hSet) : hSet
   := make_hSet (∏ x, Y x) (isaset_forall_hSet X Y).
 
 Notation "'∏' x .. y , P" := (forall_hSet (λ x,.. (forall_hSet (λ y, P))..))
-  (at level 200, x binder, y binder, right associativity) : set.
+  (at level 10, x binder, y binder, P at level 200) : set.
   (* type this in emacs in agda-input method with \sum *)
 
 Definition unitset : hSet := make_hSet unit isasetunit.
@@ -295,7 +295,7 @@ Definition carrier_subset {X : hSet} (Y : hsubtype X) : hSet
 Declare Scope subset.
 Notation "'∑' x .. y , P"
   := (carrier_subset (λ x,.. (carrier_subset (λ y, P))..))
-  (at level 200, x binder, y binder, right associativity) : subset.
+  (at level 10, x binder, y binder, P at level 200) : subset.
   (* type this in emacs in agda-input method with \sum *)
 
 Delimit Scope subset with subset.

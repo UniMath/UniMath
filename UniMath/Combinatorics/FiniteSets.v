@@ -616,7 +616,7 @@ Declare Scope finset.
 Delimit Scope finset with finset.
 
 Notation "'∑' x .. y , P" := (FiniteSetSum (λ x,.. (FiniteSetSum (λ y, P))..))
-                               (at level 200, x binder, y binder, right associativity) : finset.
+                               (at level 10, x binder, y binder, P at level 200) : finset.
 (* type this in emacs in agda-input method with \sum *)
 
 (* A surjection from stn 0 is an equivalence *)

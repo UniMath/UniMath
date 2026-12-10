@@ -993,7 +993,7 @@ Definition iscontr (T:UU) : UU := ∑ cntr:T, ∏ t:T, t=cntr.
 
 Notation "'∃!' x .. y , P"
   := (iscontr (∑ x, .. (∑ y, P) ..))
-       (at level 200, x binder, y binder, right associativity) : type_scope.
+       (at level 10, x binder, y binder, P at level 200) : type_scope.
 (* type this in emacs in agda-input method with \ex ! *)
 
 Definition make_iscontr {T : UU} : ∏ x : T, (∏ t : T, t = x) -> iscontr T

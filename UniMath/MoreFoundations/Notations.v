@@ -15,7 +15,7 @@ Declare Scope prop.
 Delimit Scope prop with prop.
 
 Notation "'∑' x .. y , P" := (total2_hProp (λ x,.. (total2_hProp (λ y, P))..))
-  (at level 200, x binder, y binder, right associativity) : prop.
+  (at level 10, x binder, y binder, P at level 200) : prop.
   (* type this in emacs in agda-input method with \sum *)
 
 Notation "'pr11' x" := (pr1 (pr1 x)) (at level 10, left associativity).

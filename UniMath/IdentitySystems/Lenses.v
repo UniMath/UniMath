@@ -457,7 +457,7 @@ Definition make_discrete_covy_lens {B : UU} (E : B -> rxgraph) : covy_lens (Δ B
 
 Notation "'Δ+' x ',' E" :=
   (make_discrete_covy_lens (λ x, E))
-    (x binder, at level 200) : rxgraph.
+    (at level 10, x binder, E at level 200) : rxgraph.
 (* type in Emacs using agda-input with \Delta or \GD *)
 
 Definition discrete_contra_lens {B : UU} (E : B -> rxgraph)
@@ -473,7 +473,7 @@ Definition make_discrete_contra_lens {B : UU} (E : B -> rxgraph) : contra_lens (
 
 Notation "'Δ-' x ',' E" :=
   (make_discrete_contra_lens (λ x, E))
-    (x binder, at level 200) : rxgraph.
+    (at level 10, x binder, E at level 200) : rxgraph.
 (* type in Emacs using agda-input with \Delta or \GD *)
 
 (** Definitional replacement *)
