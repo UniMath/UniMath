@@ -44,7 +44,7 @@ Proof.
     exact (iscontr_paths_from _).
 Defined.
 
-Notation "'Δ' A" := (discrete_rxgraph A) (at level 200) : rxgraph.
+Notation "'Δ' A" := (discrete_rxgraph A) (at level 10, A at level 200) : rxgraph.
 (* type in Emacs using agda-input with \Delta or \GD *)
 
 (** The codiscrete reflexive graph [∇ A] has vertices [A]
@@ -72,9 +72,9 @@ Definition rxgraph_from_prop (A : UU) (H : isaprop A) : univalent_rxgraph
 Definition rxgraph_from_hProp (A : hProp) : univalent_rxgraph
   := rxgraph_from_prop A (propproperty A).
 
-Notation "'∇' A" := (codiscrete_rxgraph A) (at level 200) : rxgraph.
-Notation "'∇![' H  ']' A" := (rxgraph_from_prop A H) (at level 200) : rxgraph.
-Notation "'∇!' A" := (rxgraph_from_hProp A) (at level 200) : rxgraph.
+Notation "'∇' A" := (codiscrete_rxgraph A) (at level 10) : rxgraph.
+Notation "'∇![' H  ']' A" := (rxgraph_from_prop A H) (at level 10) : rxgraph.
+Notation "'∇!' A" := (rxgraph_from_hProp A) (at level 10) : rxgraph.
 (* type in Emacs using agda-input with \nabla *)
 
 (** A family of reflexive graphs [x : B ⊢ E[x]] gives rise to a univalent
@@ -107,10 +107,10 @@ Definition product_univalent_rxgraph {B : UU} (E : B -> univalent_rxgraph) : uni
 
 Notation "'∏~' x .. y , G" :=
   (product_rxgraph (λ x, .. (product_rxgraph (λ y, G)) ..))
-    (at level 200, x binder, y binder, right associativity) : rxgraph.
+    (at level 10, x binder, y binder, G at level 200) : rxgraph.
 Notation "'∏!' x .. y , G" :=
   (product_univalent_rxgraph (λ x, .. (product_univalent_rxgraph (λ y, G)) ..))
-    (at level 200, x binder, y binder, right associativity) : rxgraph.
+    (at level 10, x binder, y binder, G at level 200) : rxgraph.
 (* type in Emacs using agda-input with \prod *)
 
 Notation "A '~>' B" :=
@@ -324,10 +324,10 @@ Definition total_univalent_rxgraph
 
 Notation "'∑~' E" :=
   (total_rxgraph E)
-    (at level 200, right associativity) : rxgraph.
+    (at level 10, E at level 200) : rxgraph.
 Notation "'∑!' E" :=
   (total_univalent_rxgraph E)
-    (at level 200, right associativity) : rxgraph.
+    (at level 10, E at level 200) : rxgraph.
 (* type in Emacs using agda-input with \sum *)
 
 (** A displayed reflexive graph's components are (by definition) univalent if
@@ -464,10 +464,10 @@ Definition sigma_univalent_disp_rxgraph
 
 Notation "'∑>~' E₁ ',' E₂" :=
   (sigma_disp_rxgraph E₁ E₂)
-    (at level 200, right associativity) : rxgraph.
+    (at level 10, E₂ at level 200) : rxgraph.
 Notation "'∑>!' E₁ ',' E₂" :=
   (sigma_univalent_disp_rxgraph E₁ E₂)
-    (at level 200, right associativity) : rxgraph.
+    (at level 10, E₂ at level 200) : rxgraph.
 (* type in Emacs using agda-input with \sum *)
 
 (** A family of types [x : B |- E[x]] gives rise to a discrete displayed

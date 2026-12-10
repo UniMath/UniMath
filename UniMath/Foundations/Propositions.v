@@ -128,7 +128,7 @@ Definition forall_hProp {X : UU} (Y : X -> hProp) : hProp
 
 Notation "∀  x .. y , P"
   := (forall_hProp (λ x, .. (forall_hProp (λ y, P))..))
-       (at level 200, x binder, y binder, right associativity) : type_scope.
+       (at level 10, x binder, y binder, P at level 200) : type_scope.
   (* type this in emacs in agda-input method with \prod *)
 
 (** The following re-definitions should make proofs easier in the future when
@@ -433,7 +433,7 @@ Definition hexists {X : UU} (P : X -> UU) := ∥ total2 P ∥.
 
 Notation "'∃' x .. y , P"
   := (ishinh (∑ x ,.. (∑ y , P)..))
-       (at level 200, x binder, y binder, right associativity) : type_scope.
+       (at level 10, x binder, y binder, P at level 200) : type_scope.
   (* in agda-input method, type \ex *)
 
 Definition wittohexists {X : UU} (P : X -> UU) (x : X) (isp : P x) : hexists P
