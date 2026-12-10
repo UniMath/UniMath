@@ -23,7 +23,7 @@ Notation "'λ' x .. y , t" := (fun x => .. (fun y => t) ..)
 
 Notation "A -> B" := (forall (_ : A), B) : type_scope.
 
-Notation "X <- Y" := (Y -> X) (at level 90, only parsing, left associativity) : type_scope.
+Notation "X <- Y" := (Y -> X) (at level 90, only parsing, no associativity) : type_scope.
 
 Notation "x → y" := (x -> y)
   (at level 99, y at level 200, right associativity): type_scope.
